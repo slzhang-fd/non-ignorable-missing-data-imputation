@@ -7,7 +7,8 @@ instead of the fixed-K41 naming.
 
 Defaults match the existing manuscript run that produced
     results/self_interest_gradient_low02_high07/figures/self_interest_gap_forest_cc_vs_mnar.png
-i.e. --low-quantile 0.2 --high-quantile 0.7.
+with the income groups of the paper: low income = F41 categories 0-2, high income = F41 categories 7-9
+(the three lowest and the three highest national income deciles).
 
 Outputs:
     admissible_aic/self_interest_gradient_low02_high07/
@@ -81,8 +82,12 @@ def main():
         "--result-dir",    "res",
         "--result-prefix", "IGNORED_admissible",   # ignored by patched loader
         "--fit-reps",      *map(str, args_local.fit_reps),
-        "--low-quantile",  "0.2",
-        "--high-quantile", "0.7",
+        # F41 is stored as 0, 0.1, ..., 0.9 (national income deciles). Low income = categories 0-2 and
+        # high income = categories 7-9. The thresholds are the midpoints between categories, so that an
+        # imputed value is assigned to the nearest category, as for G18 (threshold 0.45).
+        "--grouping",       "fixed",
+        "--low-threshold",  "0.25",
+        "--high-threshold", "0.65",
         "--output-dir",    "self_interest_gradient_low02_high07",
         # SE_AGG=median (default) -> median SE across fits; SE_AGG=R1 -> mean SE (an earlier rule)
         "--variance-aggregation",
@@ -91,7 +96,7 @@ def main():
 
     sia.load_result_pickle = load_result_pickle_admissible
 
-    print(f"Running with fit_reps = {args_local.fit_reps}  (low=0.2, high=0.7)")
+    print(f"Running with fit_reps = {args_local.fit_reps}  (low income: F41 0-2, high income: F41 7-9)")
     sia.run_analysis(args)
 
 

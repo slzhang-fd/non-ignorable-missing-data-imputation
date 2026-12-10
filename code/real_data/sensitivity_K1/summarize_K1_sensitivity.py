@@ -10,8 +10,8 @@ main estimands with the functions of the post-analysis scripts:
   corr_income_topinfr
       select_data (post_analysis4_admissible.py) + corr_analysis_model, survey weights
   self_interest_gap
-      self_interest_one_fit (self_interest_gradient_analysis.py), quantile grouping
-      low 0.2 / high 0.7, as called by self_interest_admissible.py
+      self_interest_one_fit (self_interest_gradient_analysis.py), income groups F41 0-2
+      and 7-9, as called by self_interest_admissible.py
 
 Outputs (in --out, default output/ess/sensitivity_K1):
   r24_estimates_long.csv      country, N, K1_selected, offset, K1, rep, estimand, estimate, se
@@ -187,9 +187,9 @@ def analyse_fit(path: Path, ci: int, k1: int, k2: int, ctx: dict) -> dict:
         weights=sia.weights_for_country(ctx["weights_sia"], ci),
         income_var="hinctnta",
         top_var="topinfr",
-        grouping="quantile",
-        low_threshold=ctx["low_threshold"],
-        high_threshold=ctx["high_threshold"],
+        grouping="fixed",  # low income = F41 categories 0-2, high income = 7-9 (midpoint thresholds)
+        low_threshold=0.25,
+        high_threshold=0.65,
         low_quantile=0.2,
         high_quantile=0.7,
         top_threshold=0.45,

@@ -302,21 +302,23 @@ def _covariance_from_rw_formula(
     S_ij_all1 = S_ij_all1[:copy_num]
 
     U_i_bar = sum(U_i_m_all) / copy_num  # n x q
-    Omega_c_hat = U_i_bar.T @ (U_i_bar.T * weights_norm).T
+    # Equations S9-S10 of the supplement: the complete-data term carries the squared weights, and the terms
+    # from the estimation of the imputation model, which is fitted without weights, are scaled by 1 / N.
+    Omega_c_hat = U_i_bar.T @ (U_i_bar.T * weights_norm.square()).T
 
     q = U_i_bar.shape[1]
     p = Lambda_hat.shape[0]
     kappa_hat = torch.zeros(q, p, dtype=torch.double)
     for U_i_m, S_ij in zip(U_i_m_all, S_ij_all1):
-        kappa_hat += (U_i_m.T * weights_norm) @ (S_ij - S_i_obs)
+        kappa_hat += (U_i_m.T / U_i_m.shape[0]) @ (S_ij - S_i_obs)
     kappa_hat /= copy_num
 
-    temp = kappa_hat @ D_hat_i_all.T @ (U_i_bar.T * weights_norm).T
-    Omega_hat = Omega_c_hat + kappa_hat @ Lambda_hat @ kappa_hat.T + temp + temp.T
+    temp = kappa_hat @ D_hat_i_all.T @ (U_i_bar.T * weights_norm).T / U_i_bar.shape[0]
+    Omega_hat = Omega_c_hat + kappa_hat @ Lambda_hat @ kappa_hat.T / U_i_bar.shape[0] + temp + temp.T
 
     # Existing analysis code normalizes weights to sum 1 and then multiplies by
     # sum(w_i^2), giving the usual weighted effective-sample-size scaling.
-    return Omega_hat * weights_norm.square().sum()
+    return Omega_hat
 
 
 def decompose_one_variable_one_fit(

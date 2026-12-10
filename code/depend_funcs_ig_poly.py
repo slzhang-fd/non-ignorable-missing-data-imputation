@@ -2670,18 +2670,20 @@ def mean_analysis_model(
     responses_ave = sum(responses_all) / len(responses_all)
     beta_hat = responses_ave.T @ weights_reps
     U_i_bar_all = responses_ave - beta_hat
-    Omega_c_hat = U_i_bar_all.T @ (U_i_bar_all.T * weights_reps).T
+    # Equations S9-S10 of the supplement: the complete-data term carries the squared weights, and the terms
+    # from the estimation of the imputation model, which is fitted without weights, are scaled by 1 / N.
+    Omega_c_hat = U_i_bar_all.T @ (U_i_bar_all.T * weights_reps.square()).T
     kappa_hat1 = [
-        (r_ij - beta_hat).T * weights_reps @ (s_ij - S_i_obs)
+        (r_ij - beta_hat).T @ (s_ij - S_i_obs) / n_responses
         for s_ij, r_ij in zip(S_ij_all1, responses_all)
     ]
     kappa_hat1 = sum(kappa_hat1) / len(kappa_hat1)
-    temp21 = kappa_hat1 @ D_hat_i_all.T @ (U_i_bar_all.T * weights_reps).T
+    temp21 = kappa_hat1 @ D_hat_i_all.T @ (U_i_bar_all.T * weights_reps).T / n_responses
     term31 = temp21 + temp21.T
-    Omega_hat1 = Omega_c_hat + kappa_hat1 @ Lambda_hat @ kappa_hat1.T + term31
+    Omega_hat1 = Omega_c_hat + kappa_hat1 @ Lambda_hat @ kappa_hat1.T / n_responses + term31
     tau_hat_inv = torch.eye(Omega_hat1.shape[0], dtype=Omega_hat1.dtype)
     Sigma_hat1 = tau_hat_inv @ Omega_hat1 @ tau_hat_inv
-    beta_vars1 = Sigma_hat1.diag() * weights_reps.square().sum()
+    beta_vars1 = Sigma_hat1.diag()
 
     return beta_hat, beta_vars1
 
@@ -2889,23 +2891,25 @@ def corr_analysis_model(
     }
     U_i_m_all = esti_func_all(sigma2_x_hat.sqrt(), sigma2_y_hat.sqrt(), rho_hat, data)
     U_i_bar_all = U_i_m_all.mean(2)
-    Omega_c_hat = U_i_bar_all.T @ (U_i_bar_all.T * weights_reps).T
+    # Equations S9-S10 of the supplement: the complete-data term carries the squared weights, and the terms
+    # from the estimation of the imputation model, which is fitted without weights, are scaled by 1 / N.
+    Omega_c_hat = U_i_bar_all.T @ (U_i_bar_all.T * weights_reps.square()).T
     S_ij_all1_stacked = torch.stack(S_ij_all1, dim=2)
     kappa_hat1 = torch.zeros(3, imputation_param_num, dtype=responses_all[0].dtype)
     for i in range(copy_num):
-        kappa_hat1 += (U_i_m_all[:, :, i].T * weights_reps) @ (
+        kappa_hat1 += (U_i_m_all[:, :, i].T / D_hat_i_all.shape[0]) @ (
             S_ij_all1_stacked[:, :, i] - S_i_obs
         )
 
     kappa_hat1 = kappa_hat1 / copy_num
-    temp21 = kappa_hat1 @ D_hat_i_all.T @ (U_i_bar_all.T * weights_reps).T
+    temp21 = kappa_hat1 @ D_hat_i_all.T @ (U_i_bar_all.T * weights_reps).T / D_hat_i_all.shape[0]
     term31 = temp21 + temp21.T
-    Omega_hat1 = Omega_c_hat + kappa_hat1 @ Lambda_hat @ kappa_hat1.T + term31
+    Omega_hat1 = Omega_c_hat + kappa_hat1 @ Lambda_hat @ kappa_hat1.T / D_hat_i_all.shape[0] + term31
     tau_hat_inv = -calculate_jacobian(
         sigma2_x_hat.sqrt(), sigma2_y_hat.sqrt(), rho_hat, data
     ).inverse()
     Sigma_hat1 = tau_hat_inv @ Omega_hat1 @ tau_hat_inv
-    beta_vars1 = Sigma_hat1.diag() * weights_reps.square().sum()
+    beta_vars1 = Sigma_hat1.diag()
 
     return rho_hat, beta_vars1[-1]
 
