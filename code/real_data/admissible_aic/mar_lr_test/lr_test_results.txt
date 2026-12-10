@@ -1,0 +1,53 @@
+LR test: MNAR vs MAR per country at AIC-min-among-admissible (K1, K2)
+==============================================================================================================
+
+Hypotheses:
+  H0: W_kappa = 0 (MAR), fix_kappa=True
+  H1: W_kappa free (MNAR), fix_kappa=False
+
+Three rounds of paired fits are pooled per country, taking the maximum ll
+on each side over all available runs (the proper MLEs):
+  - p1   : single paired fit (Adam 6000 + MySA 3000, IS M_burn=500/G=1000/IS=4000)
+  - multi: 5 multi-start refits, same recipe (14 originally non-rej countries)
+  - ext  : 5 extended refits with longer Adam (15000), no MySA,
+           longer IS (M_burn=1000/G=2000/IS=10000) for the 11 still-non-rej countries
+
+Statistic:  LR = 2 * (ll_MNAR_hat - ll_MAR_hat)
+Df:         K1 * K2 (number of free W_kappa entries)
+p-value:    chi-squared(df) upper tail
+
+==============================================================================================================
+
+Country     N  (K1,K2)      ll_MNAR      ll_MAR         LR   df     p-value           source  Reject MAR @0.05?
+---------------------------------------------------------------------------------------------------------------
+CY        767  (1,1)       -10156.75   -10156.59      -0.30    1           1   ext5+multi5+p1  no
+IS        851  (1,1)        -9123.72    -9123.77       0.09    1      0.7621   ext5+multi5+p1  no
+LV        914  (1,1)       -13708.53   -13708.94       0.82    1      0.3647   ext5+multi5+p1  no
+PT       1032  (1,1)       -13565.49   -13567.90       4.80    1     0.02838        multi5+p1  yes
+SK       1065  (1,1)       -14888.26   -14890.25       3.99    1     0.04574        multi5+p1  yes
+ME       1169  (1,1)       -16597.42   -16599.90       4.98    1      0.0257               p1  yes
+SI       1304  (1,1)       -15812.10   -15814.61       5.01    1     0.02521               p1  yes
+NO       1355  (1,1)       -12573.70   -12574.32       1.24    1       0.266   ext5+multi5+p1  no
+PL       1452  (1,1)       -21185.60   -21186.39       1.59    1       0.208   ext5+multi5+p1  no
+CH       1500  (1,1)       -18203.76   -18207.36       7.21    1    0.007264               p1  yes
+SE       1502  (1,1)       -16727.64   -16736.07      16.85    1   4.045e-05               p1  yes
+DK       1544  (1,1)       -16130.42   -16130.75       0.66    1      0.4175   ext5+multi5+p1  no
+ES       1635  (1,1)       -22662.53   -22663.40       1.74    1      0.1869   ext5+multi5+p1  no
+HU       1638  (1,1)       -22558.99   -22559.96       1.93    1      0.1649   ext5+multi5+p1  no
+NL       1642  (1,1)       -17332.46   -17339.72      14.53    1   0.0001379               p1  yes
+FI       1749  (2,1)       -17257.06   -17256.34      -1.43    2           1   ext5+multi5+p1  no
+BE       1750  (2,1)       -19219.11   -19222.37       6.51    2     0.03853               p1  yes
+HR       1758  (2,1)       -24061.92   -24066.29       8.74    2     0.01264               p1  yes
+LT       1812  (2,1)       -24723.60   -24742.32      37.44    2   7.414e-09               p1  yes
+EE       1899  (2,1)       -18585.46   -18588.94       6.95    2     0.03097               p1  yes
+RS       1976  (2,1)       -31433.61   -31436.50       5.77    2     0.05573   ext5+multi5+p1  no
+FR       1999  (2,1)       -24673.76   -24678.44       9.37    2    0.009226               p1  yes
+GB       2126  (3,1)       -23144.20   -23145.15       1.89    3      0.5951   ext5+multi5+p1  no
+IE       2133  (3,1)       -24051.90   -24062.57      21.33    3   8.976e-05               p1  yes
+BG       2165  (3,1)       -28685.98   -28694.36      16.76    3   0.0007922               p1  yes
+DE       2339  (4,1)       -27475.97   -27480.90       9.86    4     0.04278        multi5+p1  yes
+CZ       2374  (4,1)       -30406.59   -30422.13      31.09    4   2.929e-06               p1  yes
+AT       2465  (4,1)       -27844.91   -27858.41      27.00    4   1.984e-05               p1  yes
+IT       2662  (5,1)       -29675.80   -29694.14      36.67    5   6.959e-07               p1  yes
+
+Summary: reject MAR at alpha=0.05 in 18/29 countries.

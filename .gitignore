@@ -1,3 +1,14 @@
-# macOS system files
+# Python caches, logs and raw results created when the workflow is run
+__pycache__/
+*.pyc
 .DS_Store
-.DS_Store?
+*.log
+slurm-*.out
+res
+res[0-9]*/
+logs
+data4/
+fits_extension/
+paired_fits*/
+/code/real_data/response_xcov_data.csv
+/code/real_data/post_weights.csv

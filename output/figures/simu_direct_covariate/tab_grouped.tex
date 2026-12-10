@@ -1,0 +1,17 @@
+\begin{table}[!t]
+\centering
+\small
+\caption{Performance of the full unrestricted and restricted latent-only non-ignorable estimators in the direct-covariate-effect sensitivity simulation ($N=5000$, $10$ continuous and $10$ binary items, $R=100$ replications, direct-effect strengths 0.3). ESE is the across-replication standard deviation of $\hat{\beta}_j$; ASE is the across-replication median plug-in standard error; Cov95 is empirical Wald coverage.}
+\label{tab:direct-covariate-grouped}
+\begin{tabular}{llcccccccccccccccc}
+\toprule
+Strength & Method & \multicolumn{5}{c}{Continuous} & \multicolumn{5}{c}{Binary} & \multicolumn{5}{c}{Overall} & Runtime \\
+\cmidrule(lr){3-7}\cmidrule(lr){8-12}\cmidrule(lr){13-17}
+ &  & Bias & RMSE & ESE & ASE & Cov95 & Bias & RMSE & ESE & ASE & Cov95 & Bias & RMSE & ESE & ASE & Cov95 & (s) \\
+\midrule
+0.3 & Restricted latent-only & 0.001 & 0.031 & 0.031 & 0.033 & 0.97 & -0.000 & 0.007 & 0.007 & 0.009 & 0.97 & 0.000 & 0.019 & 0.019 & 0.021 & 0.97 & 11866.5 \\
+0.3 & Full unrestricted & 0.001 & 0.030 & 0.030 & 0.033 & 0.97 & -0.000 & 0.007 & 0.007 & 0.008 & 0.97 & 0.000 & 0.019 & 0.019 & 0.021 & 0.97 & 13415.0 \\
+\addlinespace
+\bottomrule
+\end{tabular}
+\end{table}

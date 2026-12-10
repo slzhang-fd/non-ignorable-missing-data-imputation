@@ -1,0 +1,23 @@
+\begin{table}[!t]
+\centering
+\small
+\caption{Performance of the proposed Bayesian estimators and two random-forest imputation baselines under Study~II non-ignorable missingness ($N=5000$, $10$ continuous and $10$ binary items, $R=100$ replications). Following the protocol of \textit{simu2\_2\_summary.py}, each item's estimand is the across-replication mean of the complete-data sample mean; ESE is the across-replication standard deviation of $\hat{\beta}_j$; ASE is the across-replication \emph{median} of the plug-in standard error; Cov95 is the empirical $95\%$ Wald coverage using $\hat{\beta}_j \pm 1.96$ times the standard error of the same replication. Reported metrics are averaged over items within each group; Runtime is the mean wall-clock time per replication. Monte-Carlo standard errors are in parentheses.}
+\label{tab:simu2-ml-grouped}
+\begin{tabular}{lcccccccccccccccc}
+\toprule
+Method & \multicolumn{5}{c}{Continuous} & \multicolumn{5}{c}{Binary} & \multicolumn{5}{c}{Overall} & Runtime \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}\cmidrule(lr){12-16}
+ & Bias & RMSE & ESE & ASE & Cov95 & Bias & RMSE & ESE & ASE & Cov95 & Bias & RMSE & ESE & ASE & Cov95 & (s) \\
+\midrule
+Proposed (Ig.) & -0.065 & 0.071 & 0.029 & 0.030 & 0.52 & -0.005 & 0.009 & 0.007 & 0.008 & 0.93 & -0.035 & 0.040 & 0.018 & 0.019 & 0.73 & 5102.7 \\
+ & \scriptsize (0.003) &  &  &  & \scriptsize (0.05) & \scriptsize (0.001) &  &  &  & \scriptsize (0.02) & \scriptsize (0.002) &  &  &  & \scriptsize (0.04) &  \\
+Proposed (Non-ig.) & 0.000 & 0.030 & 0.030 & 0.032 & 0.97 & -0.000 & 0.007 & 0.008 & 0.008 & 0.97 & 0.000 & 0.019 & 0.019 & 0.020 & 0.97 & 10374.1 \\
+ & \scriptsize (0.003) &  &  &  & \scriptsize (0.02) & \scriptsize (0.001) &  &  &  & \scriptsize (0.02) & \scriptsize (0.002) &  &  &  & \scriptsize (0.02) &  \\
+missForest & -0.026 & 0.046 & 0.036 & 0.027 & 0.74 & 0.008 & 0.014 & 0.009 & 0.007 & 0.63 & -0.009 & 0.030 & 0.023 & 0.017 & 0.69 & 270.6 \\
+ & \scriptsize (0.004) &  &  &  & \scriptsize (0.04) & \scriptsize (0.001) &  &  &  & \scriptsize (0.05) & \scriptsize (0.002) &  &  &  & \scriptsize (0.05) &  \\
+RF-MICE & 0.010 & 0.046 & 0.033 & 0.031 & 0.77 & -0.003 & 0.009 & 0.008 & 0.007 & 0.89 & 0.003 & 0.027 & 0.021 & 0.019 & 0.83 & 8440.9 \\
+ & \scriptsize (0.003) &  &  &  & \scriptsize (0.04) & \scriptsize (0.001) &  &  &  & \scriptsize (0.03) & \scriptsize (0.002) &  &  &  & \scriptsize (0.04) &  \\
+\bottomrule
+\multicolumn{17}{p{0.95\linewidth}}{\footnotesize \textit{Note:} ESE is the across-replication standard deviation of $\hat{\beta}_j$; ASE is the mean of the plug-in standard errors. For \emph{missForest}, ASE and Cov95 are computed from the naive completed-data variance $\widehat{\Var}(\hat{\beta}_j)=s_j^2/N$ of the singly-imputed data and therefore understate the true sampling variability under non-ignorable missingness; they are reported for completeness only and are not directly comparable to the other three methods, which combine multiple imputations through Rubin's rules (RF-MICE) or use the full Bayesian posterior (proposed).}\\
+\end{tabular}
+\end{table}

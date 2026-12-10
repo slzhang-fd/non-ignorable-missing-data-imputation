@@ -1,0 +1,35 @@
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Per-variable bias, RMSE, and 95\% Wald coverage in the direct-covariate-effect sensitivity simulation ($R=100$, direct-effect strengths 0.3). Variables 1--10 are continuous; 11--20 are binary.}
+\label{tab:direct-covariate-pervar}
+\begin{tabular}{clcccccc}
+\toprule
+ & Variable & \multicolumn{3}{c}{Restricted latent-only} & \multicolumn{3}{c}{Full unrestricted} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Type &  & Bias & RMSE & Cov95 & Bias & RMSE & Cov95 \\
+\midrule
+Cont. & 1 & 0.004 & 0.021 & 0.98 & 0.002 & 0.019 & 1.00 \\
+Cont. & 2 & 0.002 & 0.021 & 0.96 & 0.001 & 0.020 & 0.98 \\
+Cont. & 3 & 0.001 & 0.031 & 0.96 & 0.001 & 0.030 & 0.98 \\
+Cont. & 4 & -0.001 & 0.040 & 0.96 & 0.001 & 0.039 & 0.97 \\
+Cont. & 5 & 0.001 & 0.033 & 0.95 & 0.001 & 0.033 & 0.94 \\
+Cont. & 6 & -0.000 & 0.032 & 0.95 & 0.001 & 0.032 & 0.98 \\
+Cont. & 7 & 0.002 & 0.034 & 0.98 & 0.001 & 0.033 & 0.97 \\
+Cont. & 8 & -0.005 & 0.034 & 0.98 & -0.000 & 0.033 & 1.00 \\
+Cont. & 9 & 0.001 & 0.036 & 0.97 & 0.001 & 0.035 & 0.96 \\
+Cont. & 10 & 0.001 & 0.028 & 0.98 & 0.001 & 0.028 & 0.97 \\
+\midrule
+Bin. & 11 & -0.000 & 0.009 & 0.99 & -0.000 & 0.009 & 1.00 \\
+Bin. & 12 & -0.000 & 0.006 & 0.97 & -0.000 & 0.007 & 0.96 \\
+Bin. & 13 & -0.000 & 0.007 & 1.00 & -0.000 & 0.007 & 0.98 \\
+Bin. & 14 & 0.000 & 0.006 & 0.98 & 0.000 & 0.006 & 0.97 \\
+Bin. & 15 & 0.001 & 0.009 & 0.98 & 0.000 & 0.009 & 0.98 \\
+Bin. & 16 & -0.000 & 0.008 & 0.95 & -0.000 & 0.008 & 0.96 \\
+Bin. & 17 & -0.000 & 0.007 & 0.93 & -0.000 & 0.007 & 0.94 \\
+Bin. & 18 & -0.000 & 0.007 & 0.97 & -0.000 & 0.007 & 0.98 \\
+Bin. & 19 & -0.000 & 0.007 & 0.98 & -0.000 & 0.007 & 0.96 \\
+Bin. & 20 & -0.000 & 0.007 & 0.98 & -0.000 & 0.007 & 0.95 \\
+\bottomrule
+\end{tabular}
+\end{table}

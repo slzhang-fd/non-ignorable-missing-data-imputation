@@ -1,0 +1,198 @@
+Per-country admissible configurations and AIC values
+======================================================================
+
+Admissibility rule:
+  - Configurations with N/nu_full >= 10 are admissible.
+  - For the 8 smallest-N countries (CY,IS,LV,PT,SK,ME,SI,NO) where
+    no configuration clears 10:1, the smallest available model
+    (1,1) is used as the operational choice.
+
+Markers:
+  *  = biggest admissible by nu_full (parameter count)
+  +  = AIC-min among the admissible set for this country
+  *+ = both (AIC-min coincides with the biggest admissible)
+
+======================================================================
+
+CY  (N = 767)  -- admissible: 1 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141       5.44     20609.35   *+
+
+IS  (N = 851)  -- admissible: 1 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141       6.04     18542.86   *+
+
+LV  (N = 914)  -- admissible: 1 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141       6.48     27712.90   *+
+
+PT  (N = 1032)  -- admissible: 1 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141       7.32     27426.96   *+
+
+SK  (N = 1065)  -- admissible: 1 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141       7.55     30079.13   *+
+
+ME  (N = 1169)  -- admissible: 1 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141       8.29     33489.51   *+
+
+SI  (N = 1304)  -- admissible: 1 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141       9.25     31912.68   *+
+
+NO  (N = 1355)  -- admissible: 1 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141       9.61     25970.19   *+
+
+PL  (N = 1452)  -- admissible: 1 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      10.30     42667.70   *+
+
+CH  (N = 1500)  -- admissible: 1 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      10.64     36701.48   *+
+
+SE  (N = 1502)  -- admissible: 1 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      10.65     33752.20   *+
+
+DK  (N = 1544)  -- admissible: 1 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      10.95     32549.05   *+
+
+ES  (N = 1635)  -- admissible: 1 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      11.60     45613.08   *+
+
+HU  (N = 1638)  -- admissible: 1 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      11.62     45416.41   *+
+
+NL  (N = 1642)  -- admissible: 1 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      11.65     34959.67   *+
+
+FI  (N = 1749)  -- admissible: 2 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      12.40     36709.97     
+  (2,1)       171      10.23     34886.23   *+
+
+BE  (N = 1750)  -- admissible: 2 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      12.41     41234.77     
+  (2,1)       171      10.23     38812.30   *+
+
+HR  (N = 1758)  -- admissible: 2 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      12.47     49884.66     
+  (2,1)       171      10.28     48487.84   *+
+
+LT  (N = 1812)  -- admissible: 2 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      12.85     51956.04     
+  (2,1)       171      10.60     49805.29   *+
+
+EE  (N = 1899)  -- admissible: 2 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      13.47     39092.96     
+  (2,1)       171      11.11     37302.93   *+
+
+RS  (N = 1976)  -- admissible: 2 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      14.01     65275.77     
+  (2,1)       171      11.56     63318.37   *+
+
+FR  (N = 1999)  -- admissible: 2 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      14.18     51883.07     
+  (2,1)       171      11.69     49718.65   *+
+
+GB  (N = 2126)  -- admissible: 4 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      15.08     51120.12     
+  (2,1)       171      12.43     48805.83     
+  (2,2)       202      10.52     48590.86   * 
+  (3,1)       200      10.63     47742.61   + 
+
+IE  (N = 2133)  -- admissible: 4 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      15.13     53132.33     
+  (2,1)       171      12.47     50355.29     
+  (2,2)       202      10.56     49806.40   * 
+  (3,1)       200      10.66     49040.07   + 
+
+BG  (N = 2165)  -- admissible: 4 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      15.35     63535.58     
+  (2,1)       171      12.66     60865.15     
+  (2,2)       202      10.72     59853.13   * 
+  (3,1)       200      10.82     57813.53   + 
+
+DE  (N = 2339)  -- admissible: 6 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      16.59     60376.62     
+  (2,1)       171      13.68     58572.13     
+  (2,2)       202      11.58     58169.85     
+  (3,1)       200      11.70     56480.40     
+  (3,2)       232      10.08     56069.32   * 
+  (4,1)       228      10.26     55458.59   + 
+
+CZ  (N = 2374)  -- admissible: 6 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      16.84     70768.77     
+  (2,1)       171      13.88     66567.57     
+  (2,2)       202      11.75     65569.39     
+  (3,1)       200      11.87     64262.32     
+  (3,2)       232      10.23     64200.40   * 
+  (4,1)       228      10.41     61308.75   + 
+
+AT  (N = 2465)  -- admissible: 6 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      17.48     63723.00     
+  (2,1)       171      14.42     60709.05     
+  (2,2)       202      12.20     60389.16     
+  (3,1)       200      12.32     57856.21     
+  (3,2)       232      10.62     57513.73   * 
+  (4,1)       228      10.81     56191.69   + 
+
+IT  (N = 2662)  -- admissible: 8 config(s)
+  config  nu_full  N/nu_full          AIC   marker
+  --------------------------------------------------
+  (1,1)       141      18.88     68332.88     
+  (2,1)       171      15.57     64685.97     
+  (2,2)       202      13.18     63806.92     
+  (3,1)       200      13.31     62346.60     
+  (3,2)       232      11.47     61481.79     
+  (4,1)       228      11.68     61211.88     
+  (4,2)       261      10.20     60346.74   * 
+  (5,1)       255      10.44     59929.26   + 

@@ -1,0 +1,12 @@
+covariate,mean,sd
+Number of household members,2.5611,1.3542
+Age (years),51.0757,18.6207
+"Highest level of education (ES-ISCED, 0-6)",2.9975,1.8030
+"Subjective general health (0 = very good, 4 = very bad)",1.2080,0.9274
+Main activity in last 7 days is paid work,0.5006,0.5000
+Ever given birth to / fathered a child,0.7042,0.4564
+Sex (1 = female),0.5357,0.4987
+Ever lived with a spouse or partner,0.8370,0.3694
+Born in the country,0.9033,0.2955
+Own pay not applicable (netifrNA),0.1036,0.3048
+Pay in own occupation not applicable (occinfrNA),0.0961,0.2947

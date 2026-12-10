@@ -1,0 +1,45 @@
+\begin{table}[H]
+  \centering
+  \linespread{1}\selectfont
+  \setlength{\tabcolsep}{3pt}
+  \small
+  \caption{Sample-size to full-model parameter-count ratio $N/\nu_{\mathrm{full}}(K_1, K_2)$ for the 29 ESS countries in the panel, used as the per-country reference for model selection. The grid spans $K_1 \in \{1,\ldots,9\}$ and $K_2 \in \{1, 2\}$ (the configurations $(1,2)$ and $(9,2)$ are omitted); $\nu_{\mathrm{full}}$ counts all free parameters of the model including the missing-data mechanism. The top row reports $\nu_{\mathrm{full}}$ per configuration; remaining rows are countries sorted by $N$ ascending. Bold entries mark the configurations admissible for a country: those clearing $N/\nu_{\mathrm{full}} \ge 10$, or, for the eight smallest-$N$ countries (CY, IS, LV, PT, SK, ME, SI, NO) where no configuration clears this threshold, the smallest available model $(1,1)$ as the operational choice.}
+  \label{table:n_over_nu_full_29}
+  \begin{tabular}{@{}l r *{16}{r}@{}}
+  \toprule
+  Country & $N$ & (1,1) & (2,1) & (2,2) & (3,1) & (3,2) & (4,1) & (4,2) & (5,1) & (5,2) & (6,1) & (6,2) & (7,1) & (7,2) & (8,1) & (8,2) & (9,1) \\
+  \midrule
+  $\nu_{\mathrm{full}}$ & --- & 141 & 171 & 202 & 200 & 232 & 228 & 261 & 255 & 289 & 281 & 316 & 306 & 342 & 330 & 367 & 353 \\
+  \midrule
+  CY & 767 & \textbf{5.4} & 4.5 & 3.8 & 3.8 & 3.3 & 3.4 & 2.9 & 3.0 & 2.7 & 2.7 & 2.4 & 2.5 & 2.2 & 2.3 & 2.1 & 2.2 \\
+  IS & 851 & \textbf{6.0} & 5.0 & 4.2 & 4.3 & 3.7 & 3.7 & 3.3 & 3.3 & 2.9 & 3.0 & 2.7 & 2.8 & 2.5 & 2.6 & 2.3 & 2.4 \\
+  LV & 914 & \textbf{6.5} & 5.3 & 4.5 & 4.6 & 3.9 & 4.0 & 3.5 & 3.6 & 3.2 & 3.3 & 2.9 & 3.0 & 2.7 & 2.8 & 2.5 & 2.6 \\
+  PT & 1032 & \textbf{7.3} & 6.0 & 5.1 & 5.2 & 4.4 & 4.5 & 4.0 & 4.0 & 3.6 & 3.7 & 3.3 & 3.4 & 3.0 & 3.1 & 2.8 & 2.9 \\
+  SK & 1065 & \textbf{7.6} & 6.2 & 5.3 & 5.3 & 4.6 & 4.7 & 4.1 & 4.2 & 3.7 & 3.8 & 3.4 & 3.5 & 3.1 & 3.2 & 2.9 & 3.0 \\
+  ME & 1169 & \textbf{8.3} & 6.8 & 5.8 & 5.8 & 5.0 & 5.1 & 4.5 & 4.6 & 4.0 & 4.2 & 3.7 & 3.8 & 3.4 & 3.5 & 3.2 & 3.3 \\
+  SI & 1304 & \textbf{9.2} & 7.6 & 6.5 & 6.5 & 5.6 & 5.7 & 5.0 & 5.1 & 4.5 & 4.6 & 4.1 & 4.3 & 3.8 & 4.0 & 3.6 & 3.7 \\
+  NO & 1355 & \textbf{9.6} & 7.9 & 6.7 & 6.8 & 5.8 & 5.9 & 5.2 & 5.3 & 4.7 & 4.8 & 4.3 & 4.4 & 4.0 & 4.1 & 3.7 & 3.8 \\
+  PL & 1452 & \textbf{10.3} & 8.5 & 7.2 & 7.3 & 6.3 & 6.4 & 5.6 & 5.7 & 5.0 & 5.2 & 4.6 & 4.7 & 4.2 & 4.4 & 4.0 & 4.1 \\
+  CH & 1500 & \textbf{10.6} & 8.8 & 7.4 & 7.5 & 6.5 & 6.6 & 5.7 & 5.9 & 5.2 & 5.3 & 4.7 & 4.9 & 4.4 & 4.5 & 4.1 & 4.2 \\
+  SE & 1502 & \textbf{10.7} & 8.8 & 7.4 & 7.5 & 6.5 & 6.6 & 5.8 & 5.9 & 5.2 & 5.3 & 4.8 & 4.9 & 4.4 & 4.6 & 4.1 & 4.3 \\
+  DK & 1544 & \textbf{11.0} & 9.0 & 7.6 & 7.7 & 6.7 & 6.8 & 5.9 & 6.1 & 5.3 & 5.5 & 4.9 & 5.0 & 4.5 & 4.7 & 4.2 & 4.4 \\
+  ES & 1635 & \textbf{11.6} & 9.6 & 8.1 & 8.2 & 7.0 & 7.2 & 6.3 & 6.4 & 5.7 & 5.8 & 5.2 & 5.3 & 4.8 & 5.0 & 4.5 & 4.6 \\
+  HU & 1638 & \textbf{11.6} & 9.6 & 8.1 & 8.2 & 7.1 & 7.2 & 6.3 & 6.4 & 5.7 & 5.8 & 5.2 & 5.4 & 4.8 & 5.0 & 4.5 & 4.6 \\
+  NL & 1642 & \textbf{11.6} & 9.6 & 8.1 & 8.2 & 7.1 & 7.2 & 6.3 & 6.4 & 5.7 & 5.8 & 5.2 & 5.4 & 4.8 & 5.0 & 4.5 & 4.7 \\
+  FI & 1749 & \textbf{12.4} & \textbf{10.2} & 8.7 & 8.7 & 7.5 & 7.7 & 6.7 & 6.9 & 6.1 & 6.2 & 5.5 & 5.7 & 5.1 & 5.3 & 4.8 & 5.0 \\
+  BE & 1750 & \textbf{12.4} & \textbf{10.2} & 8.7 & 8.8 & 7.5 & 7.7 & 6.7 & 6.9 & 6.1 & 6.2 & 5.5 & 5.7 & 5.1 & 5.3 & 4.8 & 5.0 \\
+  HR & 1758 & \textbf{12.5} & \textbf{10.3} & 8.7 & 8.8 & 7.6 & 7.7 & 6.7 & 6.9 & 6.1 & 6.3 & 5.6 & 5.7 & 5.1 & 5.3 & 4.8 & 5.0 \\
+  LT & 1812 & \textbf{12.9} & \textbf{10.6} & 9.0 & 9.1 & 7.8 & 7.9 & 6.9 & 7.1 & 6.3 & 6.4 & 5.7 & 5.9 & 5.3 & 5.5 & 4.9 & 5.1 \\
+  EE & 1899 & \textbf{13.5} & \textbf{11.1} & 9.4 & 9.5 & 8.2 & 8.3 & 7.3 & 7.4 & 6.6 & 6.8 & 6.0 & 6.2 & 5.6 & 5.8 & 5.2 & 5.4 \\
+  RS & 1976 & \textbf{14.0} & \textbf{11.6} & 9.8 & 9.9 & 8.5 & 8.7 & 7.6 & 7.7 & 6.8 & 7.0 & 6.3 & 6.5 & 5.8 & 6.0 & 5.4 & 5.6 \\
+  FR & 1999 & \textbf{14.2} & \textbf{11.7} & 9.9 & 10.0 & 8.6 & 8.8 & 7.7 & 7.8 & 6.9 & 7.1 & 6.3 & 6.5 & 5.8 & 6.1 & 5.4 & 5.7 \\
+  GB & 2126 & \textbf{15.1} & \textbf{12.4} & \textbf{10.5} & \textbf{10.6} & 9.2 & 9.3 & 8.1 & 8.3 & 7.4 & 7.6 & 6.7 & 6.9 & 6.2 & 6.4 & 5.8 & 6.0 \\
+  IE & 2133 & \textbf{15.1} & \textbf{12.5} & \textbf{10.6} & \textbf{10.7} & 9.2 & 9.4 & 8.2 & 8.4 & 7.4 & 7.6 & 6.8 & 7.0 & 6.2 & 6.5 & 5.8 & 6.0 \\
+  BG & 2165 & \textbf{15.4} & \textbf{12.7} & \textbf{10.7} & \textbf{10.8} & 9.3 & 9.5 & 8.3 & 8.5 & 7.5 & 7.7 & 6.9 & 7.1 & 6.3 & 6.6 & 5.9 & 6.1 \\
+  DE & 2339 & \textbf{16.6} & \textbf{13.7} & \textbf{11.6} & \textbf{11.7} & \textbf{10.1} & \textbf{10.3} & 9.0 & 9.2 & 8.1 & 8.3 & 7.4 & 7.6 & 6.8 & 7.1 & 6.4 & 6.6 \\
+  CZ & 2374 & \textbf{16.8} & \textbf{13.9} & \textbf{11.8} & \textbf{11.9} & \textbf{10.2} & \textbf{10.4} & 9.1 & 9.3 & 8.2 & 8.4 & 7.5 & 7.8 & 6.9 & 7.2 & 6.5 & 6.7 \\
+  AT & 2465 & \textbf{17.5} & \textbf{14.4} & \textbf{12.2} & \textbf{12.3} & \textbf{10.6} & \textbf{10.8} & 9.4 & 9.7 & 8.5 & 8.8 & 7.8 & 8.1 & 7.2 & 7.5 & 6.7 & 7.0 \\
+  IT & 2662 & \textbf{18.9} & \textbf{15.6} & \textbf{13.2} & \textbf{13.3} & \textbf{11.5} & \textbf{11.7} & \textbf{10.2} & \textbf{10.4} & 9.2 & 9.5 & 8.4 & 8.7 & 7.8 & 8.1 & 7.3 & 7.5 \\
+  \bottomrule
+  \end{tabular}
+\end{table}
