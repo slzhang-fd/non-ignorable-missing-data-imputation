@@ -14,7 +14,7 @@ equity_G27                       29         5        0.0018                   0.
 top_income_unfair_G18            29         5        0.0030                   0.0355                0.1745                  0           1.0169        1.9304
 bottom_income_unfair_G19         29         5        0.0013                   0.0119                0.1000                  0           1.0158        1.1618
 self_interest_gap                29         5        0.0451                   0.1346                1.1374                  0           1.0326        2.2765
-corr_income_topinfr              29         5        0.0490                   0.1871                1.4569                  0           1.0478        5.1241
+corr_income_topinfr              29         5        0.0490                   0.1870                1.4553                  0           1.0495        5.3575
 
   for reference, SE = se_paper (minimum across reps; mean for self_interest_gap)
                           countries  min_reps  max_abs_diff  median_abs_diff_over_se  max_abs_diff_over_se  outside_base_ci95  median_se_ratio  max_se_ratio
@@ -24,7 +24,7 @@ equity_G27                       29         5        0.0018                   0.
 top_income_unfair_G18            29         5        0.0030                   0.0375                0.1751                  0           1.0043        1.0348
 bottom_income_unfair_G19         29         5        0.0013                   0.0119                0.1003                  0           1.0062        1.0659
 self_interest_gap                29         5        0.0451                   0.0955                1.1204                  0           1.1067       55.8617
-corr_income_topinfr              29         5        0.0490                   0.1893                1.4693                  0           1.0149        1.2082
+corr_income_topinfr              29         5        0.0490                   0.1883                1.4689                  0           1.0138        1.2291
 
 Offset 2 versus baseline (countries with at least one fit: 29/29)
   SE = median across reps
@@ -35,7 +35,7 @@ equity_G27                       29         5        0.0022                   0.
 top_income_unfair_G18            29         5        0.0057                   0.0447                0.4208                  0           1.0287        1.6550
 bottom_income_unfair_G19         29         5        0.0015                   0.0297                0.1662                  0           1.0240        1.4434
 self_interest_gap                29         5        0.0402                   0.2777                1.4986                  0           1.0984        1.6754
-corr_income_topinfr              29         5        0.0424                   0.4087                1.8339                  0           1.1318        1.9470
+corr_income_topinfr              29         5        0.0424                   0.4017                1.8319                  0           1.1363        1.9438
 
   for reference, SE = se_paper (minimum across reps; mean for self_interest_gap)
                           countries  min_reps  max_abs_diff  median_abs_diff_over_se  max_abs_diff_over_se  outside_base_ci95  median_se_ratio  max_se_ratio
@@ -45,7 +45,7 @@ equity_G27                       29         5        0.0022                   0.
 top_income_unfair_G18            29         5        0.0057                   0.0450                0.4225                  0           1.0073        1.0613
 bottom_income_unfair_G19         29         5        0.0015                   0.0383                0.1683                  0           1.0131        1.0940
 self_interest_gap                29         5        0.0402                   0.2436                1.4762                  0           1.2328       12.2487
-corr_income_topinfr              29         5        0.0424                   0.4113                1.8495                  0           1.0596        1.3470
+corr_income_topinfr              29         5        0.0424                   0.4034                1.8489                  0           1.0597        1.3449
 
 Fits failed or flagged: 29
 country  offset  K1  rep status                                                                                                                                                                             estimand_flags
@@ -69,7 +69,7 @@ country  offset  K1  rep status                                                 
      CZ       2   6    4   done                                                                                                                                                                  equality_G26:se>3x-median
      DK       2   3    4   done                                                                                                  equality_G26:se>3x-median|self_interest_gap:se>3x-median|corr_income_topinfr:se>3x-median
      EE       2   4    1   done                                                                                                                     bottom_income_unfair_G19:se>3x-median|corr_income_topinfr:se>3x-median
-     FR       2   4    4   done                                                                                                                          top_income_unfair_G18:se>3x-median|self_interest_gap:se>3x-median
+     FR       2   4    4   done                                                                                         top_income_unfair_G18:se>3x-median|self_interest_gap:se>3x-median|corr_income_topinfr:se>3x-median
      IS       2   3    1   done                                                              equity_G27:se>3x-median|bottom_income_unfair_G19:se>3x-median|self_interest_gap:se>3x-median|corr_income_topinfr:se>3x-median
      IS       2   3    4   done                                                            equality_G26:se>3x-median|bottom_income_unfair_G19:se>3x-median|self_interest_gap:se>3x-median|corr_income_topinfr:se>3x-median
      IT       2   7    2   done                                                               equality_G26:se>3x-median|top_income_unfair_G18:se>3x-median|self_interest_gap:se>3x-median|corr_income_topinfr:se>3x-median

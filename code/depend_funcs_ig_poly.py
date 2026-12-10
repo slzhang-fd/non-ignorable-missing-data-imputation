@@ -2908,7 +2908,9 @@ def corr_analysis_model(
     tau_hat_inv = -calculate_jacobian(
         sigma2_x_hat.sqrt(), sigma2_y_hat.sqrt(), rho_hat, data
     ).inverse()
-    Sigma_hat1 = tau_hat_inv @ Omega_hat1 @ tau_hat_inv
+    # tau_hat_inv is not symmetric (scores with respect to the variances, Jacobian with respect to the
+    # standard deviations), so the transpose matters
+    Sigma_hat1 = tau_hat_inv @ Omega_hat1 @ tau_hat_inv.T
     beta_vars1 = Sigma_hat1.diag()
 
     return rho_hat, beta_vars1[-1]
