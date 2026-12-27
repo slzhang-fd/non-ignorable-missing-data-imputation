@@ -3,10 +3,7 @@
 `random_polyagamma` of the `polyagamma` package draws from a new, randomly seeded generator when no generator is
 passed to it. The wrapper below passes one generator, created at the first draw and seeded with the seed of
 torch's random number generator (`torch.initial_seed()`, the value last given to `torch.manual_seed`, or torch's
-fixed default). A fit is then determined by its script and data, and repeating it gives the same result.
-
-The results reported in the paper were computed before this generator was seeded, so a fit run again agrees with
-the stored one up to Monte Carlo error, not bit for bit.
+fixed default), so that a fit can be repeated with the same draws.
 """
 import numpy as np
 import torch

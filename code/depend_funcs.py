@@ -1,4 +1,6 @@
-## depend functions
+# Basic functions: data generators, optimisers and basic model classes.
+# The other libraries import the optimiser MySA_Ruppert1 (stochastic approximation
+# with Ruppert averaging) from this file.
 import numpy as np
 import torch
 from pg_sampler import random_polyagamma  # Pólya-Gamma draws from a seeded generator

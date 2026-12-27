@@ -8,6 +8,9 @@
 #SBATCH --time=365-00:00:00
 #SBATCH --mem=2900M
 
+# Comparison study, missForest: one array task = one replicate (seed = task id). Needs the data written by run_simu2_gen.sh.
+#     sbatch --array=1-100 run_simu2_missforest.sh
+
 export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1

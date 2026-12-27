@@ -8,6 +8,9 @@
 #SBATCH --time=1-00:00:00
 #SBATCH --mem=4G
 
+# Study IV, data generation: one array task = one replicate (seed = task id). Run setup_dirs.sh first.
+#     sbatch --array=1-100 run4_gen.sh
+
 export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 

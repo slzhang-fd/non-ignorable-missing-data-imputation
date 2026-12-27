@@ -1,11 +1,11 @@
-"""JASA-style summary of the Study II ML-comparator simulation.
+"""Summary tables and figures of the comparison with missForest and RF-MICE (Figures S14 and S15).
 
 Reads the 100-replication pickles produced by
 
     simu2_prop_ign.py, simu2_prop_nonign.py,
     simu2_missforest.py, simu2_rfmice.py
 
-and writes publication-grade LaTeX tables and PDF figures to
+and writes LaTeX tables and PDF figures to
 ``summary_simu2_ml/``.  Metrics are computed via the shared utilities
 in ``common/eval_utils.py``; this script only formats and renders.
 """

@@ -1,3 +1,6 @@
+# Simulation Study III, non-ignorable model: data from the graphical model in params.pkl,
+# fitted with K_1 = N_ETA factors (1 or 4). One replicate per run; the Slurm array task id
+# is the replicate number and the seed. Writes res3/res_<K_1>f_redo2_<replicate>.pkl.
 # %%
 import os
 import pickle

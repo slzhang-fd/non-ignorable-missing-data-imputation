@@ -1,4 +1,4 @@
-## Simulation 2-3
+## Simulation Study I-2 (called 2-3 in the file names)
 ## Generate data from the ignorable model (with xi but kappa=0)
 ## and fit the non-ignorable model
 # %% import libraries

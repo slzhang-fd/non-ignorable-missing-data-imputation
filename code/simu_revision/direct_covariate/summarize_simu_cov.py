@@ -1,4 +1,4 @@
-"""JASA-style summary of the direct-covariate sensitivity simulation.
+"""Summary tables and figures of the direct-covariate study (Figures S17 and S18).
 
 Reads the pickles produced by
 

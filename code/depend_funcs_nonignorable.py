@@ -1,4 +1,6 @@
-## depend functions
+# The method for continuous and binary variables under non-ignorable missingness.
+# NonIgnorableImputerInfer estimates the imputation model. NonIgnorableImputerInfer_stand_alone
+# draws the multiple imputations and computes the quantities for variance estimation.
 import torch
 from pg_sampler import random_polyagamma  # Pólya-Gamma draws from a seeded generator
 from torch.distributions import MultivariateNormal, Normal

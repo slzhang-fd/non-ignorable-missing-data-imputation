@@ -1,4 +1,4 @@
-## Simulation 2-1
+## Simulation Study II-1
 ## Generate data from the non-ignorable model
 ## and fit the ignorable model
 # %% import libraries

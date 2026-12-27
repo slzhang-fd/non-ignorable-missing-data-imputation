@@ -1,3 +1,5 @@
+# Parameters of the graphical model of Simulation Study III (Tables S1 and S2).
+# Writes params.pkl.
 # %%
 import pickle
 

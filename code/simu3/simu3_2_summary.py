@@ -1,3 +1,8 @@
+# Summary of Simulation Study III, ignorable model (Figures S10 and S11): reads the result files of
+# the 100 replicates, computes the true values by Monte Carlo and writes the estimates,
+# standard errors and true values to output/simulation_summaries/.
+# N_ETA=1 or 4 selects the fitted model. ANALYSIS_INDEX=1 gives the marginal means,
+# ANALYSIS_INDEX=2 the conditional means.
 # %%
 import os
 import pickle

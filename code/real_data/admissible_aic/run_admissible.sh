@@ -11,12 +11,10 @@
 export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 
-# 29 countries x 2 reps = 58 task slots.
-# Match real_analysis_aic.py / run_poly_aic.sh convention: --array=0-28
-# is the country index, REP_IDX is the second arg passed via sbatch.
+# Final fits of the application: 29 countries x 5 fits = 145 tasks. The array task id is the
+# country index (0 to 28) and the first argument is the fit number (0 to 4).
 #
 # Submit from real_data/admissible_aic/ :
-#     sbatch --array=0-28 run_admissible.sh 0     # rep 0 for all countries
-#     sbatch --array=0-28 run_admissible.sh 1     # rep 1 for all countries
+#     for rep in 0 1 2 3 4; do sbatch --array=0-28 run_admissible.sh $rep; done
 REP_IDX=${1:-0}
 ${PYTHON:-python3.11} -u real_analysis_admissible.py $SLURM_ARRAY_TASK_ID $REP_IDX

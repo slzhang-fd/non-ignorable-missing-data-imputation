@@ -1,3 +1,7 @@
+# Summary of Simulation Study II-2 (Figure 3 bottom, Figure S8): reads the result files of the 100 replicates,
+# computes the true values by Monte Carlo and writes the estimates, standard errors and
+# true values to output/simulation_summaries/studyII2.json.
+# ANALYSIS_INDEX=1 gives the marginal means, ANALYSIS_INDEX=2 the conditional means.
 # %%
 import os
 import pickle

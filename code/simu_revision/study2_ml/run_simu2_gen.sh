@@ -8,6 +8,9 @@
 #SBATCH --time=365-00:00:00
 #SBATCH --mem=2900M
 
+# Comparison with missForest and RF-MICE, data generation: one array task = one replicate (seed = task id).
+#     sbatch --array=1-100 run_simu2_gen.sh
+
 export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1

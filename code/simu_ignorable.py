@@ -1,3 +1,6 @@
+# Simulation Study I-1: data from the model with ignorable missingness, fitted with the
+# ignorable model. One replicate per run; the Slurm array task id is the replicate number
+# and the seed. Writes res_folder/simu_ignorable/res_redo3_<replicate>.pkl.
 # %% import libraries
 import os
 import pickle

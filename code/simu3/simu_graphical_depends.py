@@ -1,3 +1,5 @@
+# Functions of Simulation Study III: the generator of the data (Gaussian graphical model
+# and Ising model), the missingness mask and the analysis model for the means.
 # %%
 import torch
 from torch.distributions import MultivariateNormal

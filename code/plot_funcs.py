@@ -1,3 +1,5 @@
+# Plotting functions of the application: country-level estimates with confidence
+# intervals, multiple imputation next to complete-case analysis (Figures 4, 5, S19, S20, S22).
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd

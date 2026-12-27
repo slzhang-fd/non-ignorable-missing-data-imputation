@@ -8,6 +8,9 @@
 #SBATCH --time=365-00:00:00
 #SBATCH --mem=2900M
 
+# Direct-covariate study, data generation: one array task = one replicate (seed = task id).
+#     DIRECT_STRENGTH=0.3 sbatch --array=1-100 run_simu_cov_gen.sh
+
 cd "${SLURM_SUBMIT_DIR:-$PWD}"
 
 export OMP_NUM_THREADS=1

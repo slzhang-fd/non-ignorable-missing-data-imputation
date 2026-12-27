@@ -1,3 +1,8 @@
+# The method for continuous, binary and ordinal variables with covariates, used by the
+# application (European Social Survey). Each model class estimates the imputation model,
+# and its _stand_alone counterpart draws the multiple imputations and computes the
+# quantities for variance estimation. The file also holds data generators and the
+# analysis models (means, conditional means, correlation).
 import math
 
 import numpy as np

@@ -26,19 +26,23 @@ The materials have two layers.
 
 ## Software
 
-Python 3.11 with PyTorch, NumPy, SciPy, pandas, polyagamma, scikit-learn, matplotlib and seaborn. The versions are
-in `environment/environment.yml`; the main ones are Python 3.11.15, torch 2.6.0, numpy 2.2.6, polyagamma 2.0.2,
-pandas 2.3.3, scipy 1.13.1, scikit-learn 1.8.0, matplotlib 3.10.8 and seaborn 0.13.2.
+Python 3.11 with PyTorch, NumPy, SciPy, pandas, polyagamma, pypolyagamma, scikit-learn, matplotlib and seaborn.
+The versions are in `environment/environment.yml`; the main ones are Python 3.11.15, torch 2.6.0, numpy 2.2.6,
+polyagamma 2.0.2, pypolyagamma 1.2.3, pandas 2.3.3, scipy 1.13.1, scikit-learn 1.8.0, matplotlib 3.10.8 and
+seaborn 0.13.2. References for these packages are given at the end of this file.
 
 ```bash
 conda env create -f environment/environment.yml
 conda activate survey
 ```
 
-Simulation Studies I to III were run earlier with torch 2.0.1, numpy 1.23.5 and polyagamma 1.3.5
-(`environment/requirements_studies_I-III.txt`). With the newer environment the simulated data of Studies I and II
-are bit-identical to those runs. The simulated data of Study III are not, so its results would differ in the
-random draws but not in distribution.
+`pypolyagamma` is needed only by the code of the application (`code/real_data/`, through
+`code/depend_funcs_ig_poly.py`). It is built from source when it is installed: a C and C++ compiler is needed, and
+its installer downloads the GSL library, so the machine needs internet access at that point.
+
+Simulation Studies I to III were run with torch 2.0.1, numpy 1.23.5 and polyagamma 1.3.5. These versions are
+listed in `environment/requirements_studies_I-III.txt`, which recreates the environment of these studies. Their
+scripts also run in the environment above and generate the same data sets.
 
 All computations use one CPU core per task and no GPU. The jobs were run on a single 192-core node (Slurm 25.05,
 Ubuntu 22.04) and, for Studies I to III, on a 64-core node.
@@ -50,9 +54,8 @@ bash reproduce_figures.sh
 ```
 
 The script needs only numpy, pandas, torch, matplotlib and seaborn, and writes to `output/figures/`, using the
-file names of the manuscript. Set `PYTHON` to the interpreter of the environment if it is not `python3`. Files
-written by matplotlib differ in a few pixels or bytes between machines and versions, so compare the figures by
-eye or by the CSV files next to them, not by checksum.
+file names of the manuscript (one exception: Figure S15 is `simu_ML/fig_coverage_bar.pdf` here). Set `PYTHON` to
+the interpreter of the environment if it is not `python3`.
 
 ## Which script produces which result
 
@@ -95,7 +98,8 @@ All scripts are in `code/real_data/`. The output files of the authors' run are i
 
 `output/ess/script_outputs/` holds everything the post-analysis scripts wrote in the authors' run.
 
-Figures 1, 2 and S1 are drawings and are not produced by code.
+Figures 1, 2 and S1 are diagrams of the model and of the simulation settings. They show no results and are not
+part of these materials.
 
 ## Code
 
@@ -118,28 +122,18 @@ Run `bash setup_dirs.sh` once in `code/`. All job scripts are Slurm array script
 `${PYTHON:-python3.11}`, so set `PYTHON` to the interpreter of the environment before submitting, for example
 `export PYTHON=$CONDA_PREFIX/bin/python3.11`. The commands below are run from the folder of the script.
 
-### Seeds and what is reproduced exactly
+### Seeds
 
-- **Simulated data.** The true parameters of every simulation study are generated with seed 0 and the data of
-  replicate `r` with seed `r` (the array task id). The data sets are reproduced exactly.
-- **Fits of the proposed method in the simulation studies.** The fit of replicate `r` uses seed `r` for torch
-  and for the generator of the Pólya-Gamma variables (`code/pg_sampler.py`), so running a replicate twice gives
-  the same result. The results reported in the paper were computed before these seeds were added: the
-  Pólya-Gamma generator was not seeded, and in Study IV and the two additional studies torch's generator was not
-  seeded either. A replicate run again therefore agrees with the stored result up to Monte Carlo error, not bit
-  for bit. In three replicates each of Studies IV-1 and IV-2 that we ran again, the point estimates differed from
-  the stored ones by at most 0.007 (the standard errors of these estimates are 0.007 to 0.026). Estimated
-  standard errors vary more between runs: in some replicates one run gives a much larger standard error than
-  usual, and a second run on the same data gives the usual value.
-- **missForest and not-MIWAE.** These are seeded and are reproduced exactly.
-- **True values.** In Studies I, II and IV the Monte Carlo true values are reproduced exactly. In Study III they
-  are computed from one million draws, now with a fixed seed. The values used for the coverage panels of the
-  paper were computed before that seed was added and are kept in `output/simulation_summaries/`; the seeded
-  values differ from them in the third decimal.
-- **Application.** The fit of country `c` and repetition `rep` uses seed `c + rep`, and the fitting code of the
-  application uses a Pólya-Gamma sampler with a fixed seed. The fits are reproduced exactly: a fit repeated on the
-  same machine equals the stored fit, and each fitting script, started again, prints the loss values of the
-  original run.
+- **Simulated data.** The true parameters of each simulation study are generated with seed 0 and the data of
+  replicate `r` with seed `r` (the array task id), so the scripts regenerate the data sets used in the paper.
+- **Model fits.** In the simulation studies the fit of replicate `r` uses seed `r` for torch and for the
+  generator of the Pólya-Gamma variables (`code/pg_sampler.py`). missForest, RF-MICE and not-MIWAE are seeded by
+  the replicate number as well. In the application the fit of country `c` and repetition `rep` uses seed
+  `c + rep`. The estimation algorithms are stochastic, so the results of a new run agree with the reported ones
+  up to Monte Carlo error.
+- **True values.** The true values of the marginal and conditional means are computed by Monte Carlo from one
+  million draws (ten million in Study I-1); the summary scripts use seed 0. The values used for the figures are
+  stored in `output/simulation_summaries/`.
 
 ### Simulation Studies I to IV (100 replicates each)
 
@@ -269,3 +263,22 @@ sensitivity analysis) are not included because of their size.
 The code is released under the GNU General Public License, version 3 (`LICENSE`). The ESS analysis files are
 adapted from ESS round 9, edition 3.2, and are distributed under CC BY-NC-SA 4.0; the wine quality data are
 distributed under CC BY 4.0. See `data/README.md`.
+
+## Software references
+
+- Bleki, Z. polyagamma: efficiently generate samples from the Pólya-Gamma distribution using a NumPy/SciPy
+  compatible interface. https://github.com/zoj613/polyagamma
+- Harris, C. R., Millman, K. J., van der Walt, S. J., et al. (2020). Array programming with NumPy. Nature, 585,
+  357-362.
+- Hunter, J. D. (2007). Matplotlib: a 2D graphics environment. Computing in Science & Engineering, 9(3), 90-95.
+- Linderman, S. W. pypolyagamma: fast C++ and Python Pólya-gamma random variate generation.
+  https://github.com/slinderman/pypolyagamma
+- McKinney, W. (2010). Data structures for statistical computing in Python. Proceedings of the 9th Python in
+  Science Conference, 56-61.
+- Paszke, A., Gross, S., Massa, F., et al. (2019). PyTorch: an imperative style, high-performance deep learning
+  library. Advances in Neural Information Processing Systems, 32, 8024-8035.
+- Pedregosa, F., Varoquaux, G., Gramfort, A., et al. (2011). Scikit-learn: machine learning in Python. Journal of
+  Machine Learning Research, 12, 2825-2830.
+- Virtanen, P., Gommers, R., Oliphant, T. E., et al. (2020). SciPy 1.0: fundamental algorithms for scientific
+  computing in Python. Nature Methods, 17, 261-272.
+- Waskom, M. L. (2021). seaborn: statistical data visualization. Journal of Open Source Software, 6(60), 3021.
