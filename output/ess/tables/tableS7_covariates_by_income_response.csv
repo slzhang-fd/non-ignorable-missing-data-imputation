@@ -1,0 +1,11 @@
+covariate,reported,not_reported,difference,se,countries_same_sign
+Number of household members,2.802743,3.170330,0.367587,0.025352,29
+Age (years),48.662330,43.501059,-5.161272,0.346846,27
+Highest level of education (0-6),2.990407,2.605282,-0.385126,0.028050,20
+Subjective general health (0-4),1.163013,1.080113,-0.082901,0.015369,24
+Main activity is paid work (%),53.499012,42.220767,-11.278246,0.784784,21
+Ever given birth to / fathered a child (%),69.687285,54.987140,-14.700145,0.816005,27
+Female (%),51.010868,54.164373,3.153505,0.833842,21
+Ever lived with a spouse or partner (%),83.234840,64.613382,-18.621458,0.795858,28
+Born in the country (%),89.875037,89.218845,-0.656193,0.505150,12
+G14a inapplicable (%),10.543569,21.946621,11.403052,0.715075,28

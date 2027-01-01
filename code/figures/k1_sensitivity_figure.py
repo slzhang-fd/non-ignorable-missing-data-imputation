@@ -1,8 +1,8 @@
 """Sensitivity of the ESS results to the number of substantive factors (Supplement, Section D.5).
 
-Input : output/ess/sensitivity_K1/r24_summary_by_country.csv, written by
-        code/real_data/sensitivity_K1/summarize_K1_sensitivity.py (five fits per country and model;
-        estimate = mean over the fits, standard error = median over the fits)
+Input : output/ess/calibrated_cutpoints/r24_summary_by_country.csv, written by
+        code/real_data/calibrated_cutpoints/make_tables.py (five fits per country and model;
+        estimate = mean over the fits, standard error = median over the fits; calibrated cutpoints)
 Output: output/figures/real_res_R2/r24_fig_sens.pdf and .png
         (a) estimates under the larger models against the selected model
         (b) ratio of the standard errors to those of the selected model
@@ -16,7 +16,7 @@ from matplotlib.lines import Line2D
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "output" / "figures" / "real_res_R2"
 OUT.mkdir(parents=True, exist_ok=True)
-s = pd.read_csv(ROOT / "output" / "ess" / "sensitivity_K1" / "r24_summary_by_country.csv")
+s = pd.read_csv(ROOT / "output" / "ess" / "calibrated_cutpoints" / "r24_summary_by_country.csv")
 INK, BLUE, ORANGE = "#191919", "#257de0", "#f47230"
 ST = {1: dict(color=BLUE, marker="^", label="$K_1+1$"), 2: dict(color=ORANGE, marker="s", label="$K_1+2$")}
 NAMES = {"equality_G26": ("Equality norm (%)", 100), "equity_G27": ("Equity norm (%)", 100),
@@ -25,7 +25,7 @@ NAMES = {"equality_G26": ("Equality norm (%)", 100), "equity_G27": ("Equity norm
          "self_interest_gap": ("Self-interest gap (points)", 100),
          "corr_income_topinfr": ("Income correlation", 1)}
 SHORT = ["Equality", "Equity", "Top\nincomes", "Bottom\nincomes", "Self-interest\ngap", "Correlation"]
-plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False,
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.linewidth": 0.6, "pdf.fonttype": 42})
 
 def agreement(axes):

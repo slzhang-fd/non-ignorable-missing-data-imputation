@@ -1,0 +1,86 @@
+================= fix
+G18: mean 46.39 min 24.54 (BG) max 70.36 (CY); 2nd max {'CY': 70.36, 'IT': 70.0, 'AT': 62.93}
+G18 MI-CC: max abs 2.79 (BG); MI>CC in 28; mean 0.822
+G19: mean 85.65; MI-CC max abs 0.51 (NL)
+gap: mean 13.34 median 14.25 min -3.39 max 27.05 positive 28 ; in 5-20: 21
+   gap se_rw: pointwise 24 ['CY', 'DK', 'HU', 'LT', 'ME'] ; Bonferroni 20 ['BG', 'CY', 'DK', 'HU', 'LT', 'ME', 'PL', 'SE', 'SK']
+   gap se_wd: pointwise 24 ['CY', 'DK', 'HU', 'LT', 'ME'] ; Bonferroni 19 ['BE', 'BG', 'CY', 'DK', 'HU', 'LT', 'ME', 'PL', 'SE', 'SK']
+   gap se_design: pointwise 24 ['CY', 'DK', 'HU', 'LT', 'ME'] ; Bonferroni 19 ['BE', 'BG', 'CY', 'DK', 'HU', 'LT', 'ME', 'PL', 'SE', 'SK']
+   gap se_score: pointwise 24 ['CY', 'DK', 'HU', 'LT', 'ME'] ; Bonferroni 19 ['BG', 'CY', 'DK', 'HU', 'LT', 'ME', 'PL', 'RS', 'SE', 'SK']
+   gap se_pos: pointwise 24 ['CY', 'DK', 'HU', 'LT', 'ME'] ; Bonferroni 20 ['BG', 'CY', 'DK', 'HU', 'LT', 'ME', 'PL', 'SE', 'SK']
+   LT gap -3.39 se 3.66
+   offset 0: CC-MI gap mean 2.33 (K1>1: 2.35, n=14); CC>MI in 25; positive 28; pointwise sig 24; mean gap 13.34
+   offset 1: CC-MI gap mean 1.91 (K1>1: 1.81, n=14); CC>MI in 26; positive 28; pointwise sig 24; mean gap 13.76
+   offset 2: CC-MI gap mean 1.39 (K1>1: 1.16, n=14); CC>MI in 23; positive 28; pointwise sig 23; mean gap 14.27
+   offset 1: max change four proportions 0.30 pp; max shift in SE: gap 1.14 corr 1.46; median SE ratio {'G26': np.float64(1.027), 'G27': np.float64(1.01), 'G18': np.float64(1.017), 'G19': np.float64(1.016), 'gap': np.float64(1.033), 'corr': np.float64(1.05)}; countries with ratio>1.5 for some quantity 2
+   offset 2: max change four proportions 0.57 pp; max shift in SE: gap 1.50 corr 1.83; median SE ratio {'G26': np.float64(1.062), 'G27': np.float64(1.032), 'G18': np.float64(1.029), 'G19': np.float64(1.024), 'gap': np.float64(1.098), 'corr': np.float64(1.136)}; countries with ratio>1.5 for some quantity 3
+   Italy SE ratio offset2/0: G26 0.46 G18 0.47
+DK: G18 46.39 -> 45.70 ; G19 85.65 -> 85.61; gap 13.34 -> 14.34 (positive 28, same set True); corr -0.086 -> -0.095
+   design/original G18: median 1.102 [0.96, 1.74]; wd/original median 0.999
+   design/original G19: median 1.103 [0.90, 1.53]; wd/original median 1.003
+   design/original G26: median 1.080 [0.97, 1.95]; wd/original median 1.002
+   design/original G27: median 1.087 [0.98, 1.43]; wd/original median 1.004
+   design/original gap: median 1.018 [0.94, 1.39]; wd/original median 1.002
+   design/original corr: median 1.023 [0.90, 1.27]; wd/original median 1.004
+   design/original G18_D: median 1.093 [0.93, 1.59]; wd/original median 1.067
+   design/original G18_S: median 1.099 [0.88, 1.50]; wd/original median 1.058
+   design/original G19_S: median 1.067 [0.68, 1.36]; wd/original median 1.013
+score: Italy ratios {'G18': 2.03, 'G19': 1.25, 'G26': 2.06, 'G27': 1.32, 'gap': 1.17, 'corr': 1.48} ; others range 0.89-1.16 median 1.00
+   gap score-based: pointwise 24 (same set as rw: True); Bonferroni rw 20 score 19 design 19; changed ['RS'] / ['BE']
+   gap design pointwise 24 same set True; pos-eig pointwise 24 Bonf 20
+   corr score-based: pointwise 24 (same set as rw: True); Bonferroni rw 17 score 16 design 15; changed ['CZ'] / ['FR', 'IE']
+   corr design pointwise 24 same set True; pos-eig pointwise 24 Bonf 17
+pos-eigen: 174 median 0.27 max 11.9 {'BG': 'gap'}
+   S10 G18   IS RW 1.896 Rubin 1.92 Score 1.927 range 1.883-2.028 | IT RW 2.173 Rubin 0.9384 Score 1.069 range 0.9471-3.572
+   S10 G19   IS RW 1.368 Rubin 1.356 Score 1.376 range 1.357-1.434 | IT RW 0.7777 Rubin 0.5727 Score 0.6198 range 0.5869-2.769
+   S10 G26   IS RW 1.874 Rubin 1.879 Score 1.932 range 1.865-2.299 | IT RW 1.958 Rubin 0.8483 Score 0.9492 range 0.8749-3.375
+   S10 G27   IS RW 1.375 Rubin 1.374 Score 1.388 range 1.368-1.504 | IT RW 1.092 Rubin 0.7638 Score 0.8243 range 0.7893-4.753
+   S10 gap   IS RW 5.183 Rubin 5.622 Score 5.532 range 5.164-5.226 | IT RW 3.457 Rubin 3.489 Score 2.956 range 2.704-14.25
+   S10 corr  IS RW 0.03336 Rubin 0.03831 Score 0.03431 range 0.03308-0.03577 | IT RW 0.02849 Rubin 0.02296 Score 0.01923 range 0.01847-0.1958
+IT G18 est range 69.92-70.08; RW 0.95-3.57; score 0.95-1.09
+share high: obs 28.01 after 26.39 ; low: after 28.24; high fell in 29 rose in 0
+   F41 category mean shares: respondents 8.27-10.98; after imputation 8.15-11.69
+MAR: G18 MAR mean 45.61 main 46.39; main higher in 27; mean diff +0.78 | gap MAR mean 15.42; main smaller in 25; mean diff -2.08; MAR gap positive 28 same set True
+================= cal
+G18: mean 45.61 min 21.84 (BG) max 69.98 (IT); 2nd max {'IT': 69.98, 'CY': 69.98, 'AT': 62.39}
+G18 MI-CC: max abs 0.40 (SI); MI>CC in 17; mean 0.048
+G19: mean 85.59; MI-CC max abs 0.22 (SE)
+gap: mean 12.90 median 13.66 min -4.34 max 26.48 positive 28 ; in 5-20: 22
+   gap se_rw: pointwise 24 ['CY', 'DK', 'HU', 'LT', 'ME'] ; Bonferroni 20 ['BG', 'CY', 'DK', 'HU', 'LT', 'ME', 'PL', 'SE', 'SK']
+   gap se_wd: pointwise 23 ['CY', 'DK', 'HU', 'LT', 'ME', 'SE'] ; Bonferroni 19 ['BE', 'BG', 'CY', 'DK', 'HU', 'LT', 'ME', 'PL', 'SE', 'SK']
+   gap se_design: pointwise 24 ['CY', 'DK', 'HU', 'LT', 'ME'] ; Bonferroni 19 ['BE', 'BG', 'CY', 'DK', 'HU', 'LT', 'ME', 'PL', 'SE', 'SK']
+   gap se_score: pointwise 24 ['CY', 'DK', 'HU', 'LT', 'ME'] ; Bonferroni 20 ['BG', 'CY', 'DK', 'HU', 'LT', 'ME', 'PL', 'SE', 'SK']
+   gap se_pos: pointwise 24 ['CY', 'DK', 'HU', 'LT', 'ME'] ; Bonferroni 20 ['BG', 'CY', 'DK', 'HU', 'LT', 'ME', 'PL', 'SE', 'SK']
+   LT gap -4.34 se 3.41
+   offset 0: CC-MI gap mean 2.76 (K1>1: 2.95, n=14); CC>MI in 27; positive 28; pointwise sig 24; mean gap 12.90
+   offset 1: CC-MI gap mean 2.35 (K1>1: 2.41, n=14); CC>MI in 26; positive 28; pointwise sig 23; mean gap 13.32
+   offset 2: CC-MI gap mean 1.79 (K1>1: 1.72, n=14); CC>MI in 27; positive 28; pointwise sig 23; mean gap 13.87
+   offset 1: max change four proportions 0.33 pp; max shift in SE: gap 1.16 corr 1.46; median SE ratio {'G26': np.float64(1.027), 'G27': np.float64(1.01), 'G18': np.float64(1.013), 'G19': np.float64(1.017), 'gap': np.float64(1.041), 'corr': np.float64(1.05)}; countries with ratio>1.5 for some quantity 2
+   offset 2: max change four proportions 0.49 pp; max shift in SE: gap 1.54 corr 1.83; median SE ratio {'G26': np.float64(1.062), 'G27': np.float64(1.032), 'G18': np.float64(1.038), 'G19': np.float64(1.025), 'gap': np.float64(1.12), 'corr': np.float64(1.136)}; countries with ratio>1.5 for some quantity 3
+   Italy SE ratio offset2/0: G26 0.46 G18 0.49
+DK: G18 45.61 -> 45.57 ; G19 85.59 -> 85.59; gap 12.90 -> 14.25 (positive 28, same set True); corr -0.086 -> -0.095
+   design/original G18: median 1.083 [0.99, 1.71]; wd/original median 1.002
+   design/original G19: median 1.099 [0.90, 1.46]; wd/original median 1.002
+   design/original G26: median 1.080 [0.97, 1.95]; wd/original median 1.002
+   design/original G27: median 1.087 [0.98, 1.43]; wd/original median 1.004
+   design/original gap: median 1.022 [0.94, 1.25]; wd/original median 1.002
+   design/original corr: median 1.023 [0.90, 1.27]; wd/original median 1.004
+   design/original G18_D: median 1.071 [0.91, 1.84]; wd/original median 1.052
+   design/original G18_S: median 1.068 [0.91, 1.87]; wd/original median 1.051
+   design/original G19_S: median 1.063 [0.77, 1.99]; wd/original median 1.044
+score: Italy ratios {'G18': 1.95, 'G19': 1.33, 'G26': 2.06, 'G27': 1.32, 'gap': 1.07, 'corr': 1.48} ; others range 0.87-1.16 median 1.00
+   gap score-based: pointwise 24 (same set as rw: True); Bonferroni rw 20 score 20 design 19; changed [] / ['BE']
+   gap design pointwise 24 same set True; pos-eig pointwise 24 Bonf 20
+   corr score-based: pointwise 24 (same set as rw: True); Bonferroni rw 17 score 16 design 15; changed ['CZ'] / ['FR', 'IE']
+   corr design pointwise 24 same set True; pos-eig pointwise 24 Bonf 17
+pos-eigen: 174 median 0.27 max 9.7 {'BE': 'G19'}
+   S10 G18   IS RW 1.963 Rubin 1.917 Score 1.99 range 1.95-2.163 | IT RW 2.145 Rubin 0.9413 Score 1.102 range 0.9712-3.541
+   S10 G19   IS RW 1.382 Rubin 1.363 Score 1.399 range 1.372-1.42 | IT RW 0.8481 Rubin 0.5672 Score 0.6374 range 0.5743-2.551
+   S10 G26   IS RW 1.874 Rubin 1.879 Score 1.932 range 1.865-2.299 | IT RW 1.958 Rubin 0.8483 Score 0.9492 range 0.8749-3.375
+   S10 G27   IS RW 1.375 Rubin 1.374 Score 1.388 range 1.368-1.504 | IT RW 1.092 Rubin 0.7638 Score 0.8243 range 0.7893-4.753
+   S10 gap   IS RW 5.133 Rubin 5.637 Score 5.363 range 5.112-5.144 | IT RW 3.008 Rubin 3.386 Score 2.81 range 2.558-14.74
+   S10 corr  IS RW 0.03336 Rubin 0.03831 Score 0.03431 range 0.03308-0.03577 | IT RW 0.02849 Rubin 0.02296 Score 0.01923 range 0.01847-0.1958
+IT G18 est range 69.89-70.05; RW 0.97-3.54; score 0.99-1.13
+share high: obs 28.01 after 27.86 ; low: after 28.69; high fell in 21 rose in 8
+   F41 category mean shares: respondents 8.27-10.98; after imputation 8.34-11.00
+MAR: G18 MAR mean 45.61 main 45.61; main higher in 14; mean diff +0.01 | gap MAR mean 15.42; main smaller in 27; mean diff -2.52; MAR gap positive 28 same set True

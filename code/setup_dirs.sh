@@ -16,7 +16,8 @@ mkdir -p res_folder/simu_ignorable \
   real_data/per_country_selection/fits_extension real_data/per_country_selection/logs real_data/per_country_selection/results_extension \
   real_data/admissible_aic/res real_data/admissible_aic/logs real_data/admissible_aic/figures_admissible \
   real_data/admissible_aic/mar_lr_test/paired_fits real_data/admissible_aic/mar_lr_test/paired_fits_multi \
-  real_data/admissible_aic/mar_lr_test/paired_fits_extended real_data/admissible_aic/mar_lr_test/logs
+  real_data/admissible_aic/mar_lr_test/paired_fits_extended real_data/admissible_aic/mar_lr_test/logs \
+  real_data/sensitivity_kappa/logs
 
 # The ESS scripts read the two analysis files from real_data/.
 cp ../data/ess/response_xcov_data.csv ../data/ess/post_weights.csv real_data/

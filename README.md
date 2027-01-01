@@ -5,9 +5,9 @@ Analysis Using a Latent Variable Model for Non-ignorable Missingness".
 
 The materials have two layers.
 
-1. **From the included result files (a laptop, a few minutes).** Every simulation figure of the paper and the
-   sensitivity figure of the application can be redrawn from small result files in `output/` with one command,
-   `bash reproduce_figures.sh`.
+1. **From the included result files (a laptop, a few minutes).** Every simulation figure of the paper, and the
+   tables and figures of the application that are computed from the saved model fits, can be rebuilt from small
+   result files in `output/` with one command, `bash reproduce_figures.sh`.
 2. **From scratch (a computing cluster).** The simulation studies and the model fits of the application are run as
    Slurm array jobs, one replicate or one country per task. All code, the data and the run order are given below.
    The full workflow takes several thousand core hours, so it is not feasible on a desktop machine.
@@ -18,7 +18,7 @@ The materials have two layers.
 |---|---|
 | `README.md` | This file |
 | `LICENSE` | GNU General Public License, version 3 (code) |
-| `reproduce_figures.sh` | Redraws the simulation figures and the sensitivity figure from the files in `output/` |
+| `reproduce_figures.sh` | Redraws the simulation figures and rebuilds the tables and figures of the application from the files in `output/` |
 | `environment/` | `environment.yml` (conda environment used for the application and for the simulations added in revision) and `requirements_studies_I-III.txt` (package versions used for Simulation Studies I to III) |
 | `data/` | The analysis files of the application (European Social Survey, round 9), the script that builds them from the public ESS file, the data dictionary (`data/README.md`), and a public data set used to validate one competing method |
 | `code/` | Method implementation, simulation studies and data analysis (see "Code") |
@@ -54,8 +54,9 @@ bash reproduce_figures.sh
 ```
 
 The script needs only numpy, pandas, torch, matplotlib and seaborn, and writes to `output/figures/`, using the
-file names of the manuscript (one exception: Figure S15 is `simu_ML/fig_coverage_bar.pdf` here). Set `PYTHON` to
-the interpreter of the environment if it is not `python3`.
+file names of the manuscript (one exception: Figure S15 is `simu_ML/fig_coverage_bar.pdf` here). For the
+application it rebuilds Table 2, Tables S7 to S9 and S12 and Figures 5, 6, S20, S21 and S23 from the files in
+`output/ess/`. Set `PYTHON` to the interpreter of the environment if it is not `python3`.
 
 ## Which script produces which result
 
@@ -82,21 +83,39 @@ Tables S1 and S2 list the parameters of the graphical model of Study III, which 
 
 ### Application (European Social Survey)
 
-All scripts are in `code/real_data/`. The output files of the authors' run are in `output/ess/`.
+All scripts are in `code/real_data/`. The output files of the authors' run are in `output/ess/`. Imputed scores
+of G18, G19 and F41 are converted to response categories with calibrated cutpoints (Section 6.1, Supplement
+D.9); this step reads the saved model fits and is done by `calibrated_cutpoints/calibrated_estimates.py`.
 
 | Paper item | Script | Output of the authors' run |
 |---|---|---|
-| Table 1, Tables S3, S4 | `descriptives/make_descriptive_tables.py` | `tables/table1_summary_statistics.csv`, `tableS3_covariates.csv`, `tableS4_nonresponse_by_country.csv` |
-| Table S5, selected dimensions (Supplement D.3) | `per_country_selection/fit_extension.py` (`run_extension.sh`), `summarize_extension.py`, `all_countries_table.py` | `dimension_selection/` |
+| Table 1, Tables S3, S4 (rates of missing answers) | `descriptives/make_descriptive_tables.py` | `tables/table1_summary_statistics.csv`, `tableS3_covariates.csv`, `tableS4_nonresponse_by_country.csv` |
+| Table S4 (refusals and "don't know" answers) | `descriptives/nonresponse_reasons.py` (reads the ESS file of edition 3.1) | `tables/tableS4_nonresponse_reasons.csv` |
+| Table S7 | `descriptives/covariates_by_income_response.py` | `tables/tableS7_covariates_by_income_response.csv` |
+| Table S5, selected dimensions and `AIC_grid_S5.csv` (Supplement D.3) | `per_country_selection/fit_extension.py` (`run_extension.sh`), `summarize_extension.py`, `all_countries_table.py`, `design_and_information/export_grid.py` | `dimension_selection/`, `companion_files/AIC_grid_S5.csv` |
 | Model fits for all results below | `admissible_aic/real_analysis_admissible.py` (`run_admissible.sh`) | not included (7.9 GB) |
-| Fig. 4, 5, S19, S20 | `admissible_aic/post_analysis_admissible.py` | `figures/equality.png`, `top_income.png`, `equity.png`, `bottom_income.png`, with the numbers in CSV files of the same name |
-| Fig. 6 | `admissible_aic/self_interest_admissible.py 0 1 2 3 4` | `figures/self_interest_gap_forest_cc_vs_mnar_low02_high_07.png` and `.csv` |
+| Fig. 4, S19 | `admissible_aic/post_analysis_admissible.py` | `figures/equality.png`, `equity.png`, with the numbers in CSV files of the same name |
 | Fig. S22 | `admissible_aic/post_analysis4_admissible.py` | `figures/correlation_family_income_and_topinfr.png` and `.csv` |
-| Table 2, Fig. S21 | `admissible_aic/nonresponse_decomp_admissible.py 0 1 2 3 4`, then `make_g18_distortion_table.py` | `tables/top8_g18_complete_case_distortions.tex`, `script_outputs/nonresponse_decomp_results/` |
+| Estimates and standard errors with calibrated cutpoints, for all 435 saved fits | `calibrated_cutpoints/calibrated_estimates.py` | `calibrated_cutpoints/calib_long.csv`, `calib_extra.csv` |
+| Table 2 | `calibrated_cutpoints/table2_panelA.py` (Panel A), `make_tables.py` (Panel B) | `calibrated_cutpoints/table2_panelA.csv`, `table2_panelB.csv` |
+| Fig. 5, 6, S20, S21 | `calibrated_cutpoints/make_tables.py`, then `make_figures.py` | `calibrated_cutpoints/figures/` (PNG files and the numbers in CSV files), copied to `../figures/real_res_R2/` |
 | Table S6 and the pooled p-value | `admissible_aic/mar_lr_test/mnar_mar_fit.py`, `mnar_mar_fit_multi.py`, `mnar_mar_fit_extended.py` (`run_mnar_mar*.sh`), then `compute_lr_test.py`, `make_lr_test_table.py`, `compute_panel_lr.py` | `lr_test/` |
-| Fig. S23 (Supplement D.5) | `admissible_aic/real_analysis_admissible.py` with `K1_OFFSET=1` and `2`, then `sensitivity_K1/summarize_K1_sensitivity.py` and `../figures/k1_sensitivity_figure.py` | `sensitivity_K1/`, `../figures/real_res_R2/r24_fig_sens.pdf` |
+| Fig. S23 (Supplement D.5) | `admissible_aic/real_analysis_admissible.py` with `K1_OFFSET=1` and `2`, then `calibrated_cutpoints/calibrated_estimates.py`, `make_tables.py` and `../figures/k1_sensitivity_figure.py` | `calibrated_cutpoints/r24_summary_by_country.csv`, `../figures/real_res_R2/r24_fig_sens.pdf` |
+| `ESS_sensitivity.csv` (Supplement D.2, D.6), `ESS_checks_D4.csv` (D.4), Table S8 (D.7) | `calibrated_cutpoints/make_tables.py`; `additional_checks/two_item_mar.py` for the two-item analysis of D.4 | `companion_files/`, `calibrated_cutpoints/tableS8_rows.tex`, `additional_checks/two_item_MAR.csv` |
+| `ESS_information.csv` and the checks of the observed information (Supplement D.8) | `design_and_information/postprocess.py` (`postprocess.sh`), `summarize.py`, `information_checks.py` | `design_and_information/`, `companion_files/ESS_information.csv` |
+| Table S9, Fig. S24 (Supplement D.8) | `chain_diagnostics/readfit.py`, `chain_check.py`, then `metrics.py` and `trace_coordinates.py` | `chain_diagnostics/` |
+| Table S10 (Supplement D.8) | `calibrated_cutpoints/calibrated_estimates.py` (columns `se_rw`, `se_rubin`, `se_score`), then `text_numbers.py` | `calibrated_cutpoints/text_numbers.txt` |
+| Table S11 (Supplement D.9) | `ordered_responses/` (see the README in that folder) | `code/real_data/ordered_responses/calibration/results/` and the folders next to it |
+| Table S12 and the numbers quoted in Supplement D.10 | `sensitivity_kappa/fit_fixed_kappa.py` (`run_fit.sh`), `refit_estimates.py`, then `table_S12.py` | `sensitivity_kappa/` (`tableS12.csv`, `text_numbers.txt`, and the estimates of every fit in `zero_long.csv`, `double_long.csv`, `times5_long.csv`); the fits are not included (23 GB) |
+| Numbers quoted in Sections 6.1 to 6.3 and Supplement D.2 to D.9 | `calibrated_cutpoints/text_numbers.py` | `calibrated_cutpoints/text_numbers.txt` |
 
-`output/ess/script_outputs/` holds everything the post-analysis scripts wrote in the authors' run.
+`output/ess/script_outputs/` holds everything the post-analysis scripts wrote in the authors' run. The files
+`top_income`, `bottom_income` and `self_interest_gap_forest_cc_vs_mnar_low02_high_07` in `output/ess/figures/`,
+the files in `output/ess/sensitivity_K1/` and the files named `*_fixed_cutoffs.csv` use the fixed cutoffs of
+Supplement D.9 (4.5 for G18, 3.5 for G19, 2.5 and 6.5 for F41), which the paper reports for comparison; the
+scripts of `calibrated_cutpoints/` read their complete-case columns. `companion_files/` holds the four files
+that the Supplement cites by name; `companion_files/source/ESS_checks_D4_fixed_cutoffs.csv` supplies the columns
+of `ESS_checks_D4.csv` that do not depend on the cutpoints.
 
 Figures 1, 2 and S1 are diagrams of the model and of the simulation settings. They show no results and are not
 part of these materials.
@@ -112,7 +131,7 @@ part of these materials.
 | `summary_io.py` | Writes the per-replicate summaries of the simulation studies |
 | `simu_ignorable.py`, `simu_ign_summary.py`, `simu2/`, `simu3/`, `simu4_20/` | Simulation Studies I to IV |
 | `simu_revision/` | The comparisons with missForest, RF-MICE and not-MIWAE (competing methods are implemented in `common/rf_impute_utils.py` and `notmiwae_study4/notmiwae.py`) and the direct-covariate study |
-| `real_data/` | The application |
+| `real_data/` | The application: `descriptives/`, `per_country_selection/` (dimension selection), `admissible_aic/` (model fits, post-analysis, likelihood-ratio tests), `sensitivity_K1/`, `calibrated_cutpoints/`, `design_and_information/`, `chain_diagnostics/`, `ordered_responses/`, `sensitivity_kappa/`, `additional_checks/` |
 | `figures/` | Figure scripts that read the files in `output/` |
 | `setup_dirs.sh` | Creates the result and log folders and copies the two ESS analysis files into `real_data/` |
 
@@ -208,7 +227,7 @@ for rep in 0 1 2 3 4; do sbatch --array=0-28 run_admissible.sh $rep; done
 python3.11 post_analysis_admissible.py                                             # 3. figures and tables
 python3.11 post_analysis4_admissible.py
 python3.11 self_interest_admissible.py 0 1 2 3 4
-python3.11 nonresponse_decomp_admissible.py 0 1 2 3 4 && python3.11 make_g18_distortion_table.py
+python3.11 nonresponse_decomp_admissible.py 0 1 2 3 4
 
 cd mar_lr_test                                                                     # 4. likelihood-ratio tests
 sbatch --array=0-28 run_mnar_mar.sh
@@ -219,12 +238,53 @@ python3.11 compute_lr_test.py && python3.11 make_lr_test_table.py && python3.11 
 cd ..                                                                              # 5. sensitivity to the number of factors
 for off in 1 2; do for rep in 0 1 2 3 4; do K1_OFFSET=$off sbatch --array=0-28 run_admissible.sh $rep; done; done
 python3.11 ../sensitivity_K1/summarize_K1_sensitivity.py
-python3.11 ../../figures/k1_sensitivity_figure.py
+
+export REPRO=/path/to/reproducibility_materials                                    # root of these materials
+export RAW=/path/to/ESS9e03_1.csv                                                  # ESS round 9, edition 3.1 (see below)
+OUT=$REPRO/output/ess
+
+cd $REPRO/code/real_data/calibrated_cutpoints                                      # 6. calibrated cutpoints, from the saved fits
+NPROC=32 python3.11 calibrated_estimates.py $OUT/calibrated_cutpoints
+python3.11 table2_panelA.py && python3.11 make_tables.py && python3.11 make_figures.py   # Table 2, S8, Fig. 5, 6, S20, S21
+python3.11 ../../figures/k1_sensitivity_figure.py                                  # Fig. S23
+python3.11 ../additional_checks/two_item_mar.py && python3.11 text_numbers.py > $OUT/calibrated_cutpoints/text_numbers.txt
+python3.11 ../descriptives/nonresponse_reasons.py $RAW                             # Table S4 (refusals, "don't know")
+python3.11 ../descriptives/covariates_by_income_response.py                        # Table S7
+
+cd ../design_and_information                                                       # 7. survey design and observed information
+python3.11 postprocess.py --root $REPRO --raw $RAW --out $OUT/design_and_information
+python3.11 summarize.py --root $REPRO --work $OUT/design_and_information --out $OUT/design_and_information
+python3.11 information_checks.py > $OUT/design_and_information/information_checks_by_fit.csv
+python3.11 export_grid.py --root $REPRO --out $OUT/companion_files
+
+cd $REPRO                                                                          # 8. additional chains for Iceland and Italy
+python3.11 code/real_data/chain_diagnostics/readfit.py param > $OUT/chain_diagnostics/params.jsonl
+for c in IS IT; do python3.11 code/real_data/chain_diagnostics/chain_check.py $c; done
+python3.11 code/real_data/chain_diagnostics/metrics.py && python3.11 code/real_data/chain_diagnostics/trace_coordinates.py
+
+cd code/real_data/sensitivity_kappa                                                # 9. kappa held fixed (Table S12)
+mkdir -p logs
+for mode in zero double times5; do for rep in 0 1 2 3 4; do sbatch --array=0-28 run_fit.sh $mode $rep; done; done
+NPROC=32 python3.11 refit_estimates.py $OUT/sensitivity_kappa zero double times5
+python3.11 table_S12.py
+
+# 10. ordered responses (Table S11): see code/real_data/ordered_responses/README.md
 ```
 
 Step 1 writes `per_country_selection/results_extension/summary_extension.pkl`, from which the later steps read the
 selected dimensions. The file of the authors' run is included, so steps 2 to 5 can be run without repeating the
 sweep. Standard errors of a country are the median over its five fits (`SE_AGG=median`, the default).
+
+Steps 6 to 8 and 10 fit no new model for the original sample: they read the model fits saved by steps 2 and 5 in
+`admissible_aic/res` (the fits of step 5 are saved in the same folder). Step 9 refits every country five times
+with kappa held fixed at 0 (`zero`), at twice its estimate (`double`) and at five times its estimate (`times5`),
+with the seeds of step 2; its fits are saved in `sensitivity_kappa/res_zero`, `res_double` and `res_times5`, and
+`double` and `times5` read the fits of step 2. The parts of these steps that start from the files in
+`output/ess/` are run by `reproduce_figures.sh`. `RAW` is the integrated file of ESS round 9 in
+edition 3.1 (`ESS9e03_1.csv`; the ESS files are distributed through the ESS Data Portal, see `data/README.md`).
+It supplies the strata and primary sampling units for the standard errors under the survey design (Supplement
+D.6) and the reasons for missing answers (Supplement D.2). The scripts match it to the analysis sample person by
+person and accept editions 3.1 and 3.2.
 
 ### Run times
 
@@ -234,6 +294,8 @@ Measured in the authors' runs, per task on one core:
 |---|---|---|
 | Final fit of one country (application) | 145 | 7.3 hours on average, up to 16.5 hours |
 | Fit with one or two more factors (sensitivity analysis) | 290 | 10 to 11 hours on average, up to 28 hours |
+| Fit with kappa held fixed (Supplement D.10) | 435 | 8 to 9 hours on average, up to 23 hours |
+| Calibrated cutpoints and standard errors from one saved fit (`calibrated_estimates.py`) | 435 | less than one minute |
 | Proposed method, non-ignorable model, one replicate of the comparison study | 100 | about 2.6 hours |
 | RF-MICE, one replicate | 100 | about 2.4 hours |
 | missForest, one replicate | 100 | 4 to 5 minutes |
@@ -251,7 +313,7 @@ post-analysis and summary scripts take minutes.
 | `simulation_summaries/*.json` | Studies I to IV: for each replicate the estimates and standard errors of the marginal and conditional means, and the true values (`est`, `se`, `truth`; for Study IV also the exact population means, `truth_exact`) |
 | `simulation_results/study2_ml/`, `direct_covariate/` | Raw result of every replicate and method (Python pickle files holding the estimates, variances and run time) |
 | `simulation_results/notmiwae_study4/` | `per_replicate/` (one JSON file per fit), `summary_s4.csv` and `errors_s4.json` (written by `summarize_s4.py`) |
-| `ess/` | Outputs of the application, as listed above |
+| `ess/` | Outputs of the application, as listed above: `tables/`, `figures/`, `dimension_selection/`, `lr_test/`, `sensitivity_K1/`, `script_outputs/`, `calibrated_cutpoints/`, `companion_files/`, `design_and_information/`, `chain_diagnostics/`, `sensitivity_kappa/`, `additional_checks/` |
 | `figures/` | The figures written by `reproduce_figures.sh` in the authors' run, under the file names of the manuscript |
 | `tables/simulation_coverage_by_parameter.csv` | Coverage rates behind the coverage panels of Studies I to IV |
 

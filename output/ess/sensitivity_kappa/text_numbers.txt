@@ -1,0 +1,16 @@
+Six quantities of Section 6.3 (G26, G27, G18, G19 in percentage points; gap in points; correlation):
+  kappa x 0: largest change G26 0.218 (BG), G27 0.093 (IT), G18 0.091 (IT), G19 0.040 (SE), gap 0.370 (FI), corr 0.003 (FI); largest change in standard errors of the main analysis 0.17
+  kappa x 2: largest change G26 0.180 (BG), G27 0.093 (IT), G18 0.101 (IT), G19 0.048 (IT), gap 0.127 (GB), corr 0.002 (IE); largest change in standard errors of the main analysis 0.14
+  kappa x 5: largest change G26 0.754 (BG), G27 0.320 (IT), G18 0.357 (IT), G19 0.184 (CZ), gap 0.400 (GB), corr 0.002 (IE); largest change in standard errors of the main analysis 0.59
+gap: positive in 28 countries (main analysis), 28 (kappa x 0), 28 (kappa x 2), 28 (kappa x 5); interval excludes zero in 24 (main analysis), 22 (kappa x 0), 23 (kappa x 2), 24 (kappa x 5)
+  kappa x 0: interval changes in BE (estimate changes by 0.018), SE (estimate changes by 0.060)
+  kappa x 2: interval changes in BE (estimate changes by 0.009)
+corr: positive in 2 countries (main analysis), 2 (kappa x 0), 2 (kappa x 2), 2 (kappa x 5); interval excludes zero in 24 (main analysis), 24 (kappa x 0), 23 (kappa x 2), 23 (kappa x 5)
+  kappa x 2: interval changes in BE (estimate changes by 0.000)
+  kappa x 5: interval changes in BE (estimate changes by 0.000)
+Difference S between item nonrespondents and respondents (percentage points): mean over countries, largest change in one country
+  G18: main 0.81; kappa x 0 0.81, 0.90 (NL); kappa x 2 0.87, 0.88 (IT); kappa x 5 0.94, 3.14 (IT)
+  G19: main 0.20; kappa x 0 0.22, 0.81 (SE); kappa x 2 0.14, 0.70 (IT); kappa x 5 0.05, 2.31 (IT)
+  G26: main 3.09; kappa x 0 3.16, 6.70 (IT); kappa x 2 2.96, 6.67 (IT); kappa x 5 2.87, 18.52 (IT)
+  G27: main -1.45; kappa x 0 -1.21, 5.75 (IT); kappa x 2 -1.73, 5.75 (IT); kappa x 5 -2.47, 19.77 (IT)
+Italy, respondents without an answer: G26 45, G27 42

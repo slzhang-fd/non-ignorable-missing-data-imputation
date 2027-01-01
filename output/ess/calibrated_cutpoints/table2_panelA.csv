@@ -1,0 +1,7 @@
+variable,reported,not_reported,difference,se_difference,countries_same_sign
+Did not answer G18 (%),5.9302,16.5291,10.5989,0.5588,29
+Did not answer G19 (%),3.1107,11.9243,8.8136,0.4810,29
+"G18, top incomes unfairly high (%)",46.5330,41.5571,-4.9760,0.8614,23
+"G19, bottom incomes unfairly low (%)",86.1703,81.9974,-4.1729,0.6368,21
+"G26, agree with equality (%)",49.9528,49.4850,-0.4678,0.8141,14
+"G27, agree with equity (%)",80.8166,78.6930,-2.1236,0.6456,14

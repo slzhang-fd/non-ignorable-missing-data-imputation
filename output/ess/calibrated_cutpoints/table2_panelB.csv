@@ -1,0 +1,5 @@
+item,nonresponse_rate_min,nonresponse_rate_max,mean_S,se_mean_S,countries_S_beyond_1p96_se,largest_abs_D,largest_abs_D_over_se_cc
+"G18, top incomes unfairly high",1.4891,17.3670,0.8126,0.4041,3,0.3970,0.2734
+"G19, bottom incomes unfairly low",1.0880,11.7597,0.1966,0.4222,1,0.2225,0.1536
+"G26, agree with equality",0.1546,11.0020,3.0858,1.0320,3,0.2602,0.2235
+"G27, agree with equity",0.0439,9.0847,-1.4521,1.1471,1,0.1715,0.2266
